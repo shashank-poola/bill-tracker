@@ -1,5 +1,5 @@
-def main():
-    print("Hello from bill-tracker!")
+def main() -> None:
+    print("Run the app with: streamlit run src/app.py")
 
 
 if __name__ == "__main__":
