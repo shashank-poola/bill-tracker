@@ -1,0 +1,47 @@
+import streamlit as st
+
+import storage
+
+
+def render() -> None:
+    st.title("Expense Splitter")
+    st.markdown(
+        "Split bills among friends, track shared expenses, "
+        "and see exactly **who owes whom**."
+    )
+
+    members = storage.member_names()
+    expenses = st.session_state.expenses
+
+    col1, col2, col3 = st.columns(3)
+    col1.metric("Group members", len(members))
+    col2.metric("Total expenses", len(expenses))
+    total = sum(e.amount for e in expenses)
+    col3.metric("Total spent", f"${total:,.2f}")
+
+    st.divider()
+
+    st.subheader("Quick start")
+    st.markdown(
+        """
+        1. **Group members** — Add or remove people in your group.
+        2. **Add expense** — Record who paid and who shares the cost.
+        3. **Balance summary** — View net balances and settlement suggestions.
+        """
+    )
+
+    if expenses:
+        st.subheader("Recent expenses")
+        for expense in reversed(expenses[-5:]):
+            participants = ", ".join(expense.split_among)
+            st.info(
+                f"**{expense.description}** — ${expense.amount:,.2f}  \n"
+                f"Paid by **{expense.paid_by}** · Split among {participants}"
+            )
+    else:
+        st.warning("No expenses yet. Head to **Add expense** to get started.")
+
+    st.divider()
+    if st.button("Reset all data", type="secondary"):
+        storage.clear_all()
+        st.rerun()
