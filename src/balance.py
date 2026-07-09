@@ -11,14 +11,9 @@ def compute_net_balances(
 
     for expense in expenses:
         share = expense.share_per_person
-        payer = expense.paid_by
-
         for participant in expense.split_among:
-            if participant == payer:
-                balances[payer] += expense.amount - share
-            else:
-                balances[participant] -= share
-                balances[payer] += share
+            balances[participant] -= share
+        balances[expense.paid_by] += expense.amount
 
     return balances
 
