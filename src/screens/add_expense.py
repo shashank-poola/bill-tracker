@@ -7,7 +7,7 @@ from models import Expense
 
 
 def render() -> None:
-    st.title("Add Expense")
+    st.title("➕ Add Expense")
     st.markdown("Record a shared expense and choose who should split the cost.")
 
     members = storage.member_names()
@@ -16,8 +16,16 @@ def render() -> None:
         return
 
     with st.form("add_expense_form", clear_on_submit=True):
-        description = st.text_input("Description", placeholder="Dinner, Uber, groceries…")
-        amount = st.number_input("Amount ($)", min_value=0.01, step=0.01, format="%.2f")
+        description = st.text_input(
+            "Description", placeholder="Dinner, Uber, groceries…"
+        )
+        col_amount, col_date = st.columns(2)
+        with col_amount:
+            amount = st.number_input(
+                "Amount ($)", min_value=0.01, step=0.01, format="%.2f"
+            )
+        with col_date:
+            expense_date = st.date_input("Date", value=date.today())
         paid_by = st.selectbox("Paid by", members)
         split_among = st.multiselect(
             "Split among",
@@ -25,9 +33,8 @@ def render() -> None:
             default=members,
             help="Select everyone who should share this expense.",
         )
-        expense_date = st.date_input("Date", value=date.today())
 
-        submitted = st.form_submit_button("Add expense", type="primary")
+        submitted = st.form_submit_button("✅ Add expense", type="primary", use_container_width=True)
 
     if submitted:
         if not description.strip():
@@ -53,7 +60,7 @@ def render() -> None:
         st.rerun()
 
     st.divider()
-    st.subheader("All expenses")
+    st.subheader(f"📋 All expenses ({len(expenses)})")
 
     expenses = st.session_state.expenses
     if not expenses:
@@ -69,6 +76,6 @@ def render() -> None:
                 f"Split: {', '.join(expense.split_among)} "
                 f"(${expense.share_per_person:,.2f} each)"
             )
-            if cols[1].button("Delete", key=f"del_{expense.id}"):
+            if cols[1].button("🗑️", key=f"del_{expense.id}", help="Delete expense"):
                 storage.remove_expense(expense.id)
                 st.rerun()
