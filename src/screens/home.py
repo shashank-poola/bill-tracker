@@ -13,11 +13,13 @@ def render() -> None:
     members = storage.member_names()
     expenses = st.session_state.expenses
 
-    col1, col2, col3 = st.columns(3)
+    col1, col2, col3, col4 = st.columns(4)
     col1.metric("👥 Group members", len(members))
     col2.metric("🧾 Total expenses", len(expenses))
     total = sum(e.amount for e in expenses)
     col3.metric("💰 Total spent", f"${total:,.2f}")
+    avg = total / len(expenses) if expenses else 0
+    col4.metric("📊 Avg per expense", f"${avg:,.2f}")
 
     st.divider()
 

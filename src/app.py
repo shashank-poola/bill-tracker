@@ -56,6 +56,8 @@ def main() -> None:
     expense_count = len(st.session_state.expenses)
     st.sidebar.metric("Members", member_count)
     st.sidebar.metric("Expenses", expense_count)
+    st.sidebar.divider()
+    st.sidebar.caption("💡 Tip: Add members before recording expenses.")
 
     PAGES[page]()
 
