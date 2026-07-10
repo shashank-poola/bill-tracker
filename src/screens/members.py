@@ -4,12 +4,15 @@ import storage
 
 
 def render() -> None:
-    st.title("Group Members")
-    st.markdown("Manage the people in your expense-sharing group.")
+    st.title("👥 Group Members")
+    members = storage.member_names()
+    st.markdown(f"Manage the **{len(members)}** people in your expense-sharing group.")
 
     with st.form("add_member_form", clear_on_submit=True):
         new_name = st.text_input("Member name", placeholder="Enter a name")
-        submitted = st.form_submit_button("Add member", type="primary")
+        submitted = st.form_submit_button(
+            "➕ Add member", type="primary", use_container_width=True
+        )
 
     if submitted:
         if storage.add_member(new_name):
@@ -21,7 +24,6 @@ def render() -> None:
     st.divider()
     st.subheader("Current members")
 
-    members = storage.member_names()
     if not members:
         st.warning("No members yet. Add someone above.")
         return
@@ -35,9 +37,9 @@ def render() -> None:
                 if e.paid_by == member or member in e.split_among
             )
             cols[0].markdown(
-                f"**{member}**  \n"
+                f"**{member[0].upper()}** · **{member}**  \n"
                 f"Involved in {expense_count} expense{'s' if expense_count != 1 else ''}"
             )
-            if cols[1].button("Remove", key=f"rm_{member}"):
+            if cols[1].button("✖️", key=f"rm_{member}", help="Remove member"):
                 storage.remove_member(member)
                 st.rerun()
