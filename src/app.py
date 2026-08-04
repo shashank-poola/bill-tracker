@@ -58,6 +58,7 @@ def main() -> None:
     st.sidebar.metric("Expenses", expense_count)
     st.sidebar.divider()
     st.sidebar.caption("💡 Tip: Add members before recording expenses.")
+    st.sidebar.caption("Made for sharing costs with friends.")
 
     PAGES[page]()
 

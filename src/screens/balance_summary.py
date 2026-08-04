@@ -7,7 +7,7 @@ from balance import compute_net_balances, compute_settlements, expense_summary
 
 def render() -> None:
     st.title("⚖️ Balance Summary")
-    st.markdown("See net balances and the simplest way to settle up.")
+    st.markdown("See net balances and the simplest way to settle up — fewer payments, clearer totals.")
 
     members = storage.member_names()
     expenses = st.session_state.expenses
