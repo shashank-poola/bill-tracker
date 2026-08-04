@@ -7,7 +7,7 @@ def render() -> None:
     st.title("🏠 Expense Splitter")
     st.markdown(
         "Split bills among friends, track shared expenses, "
-        "and see exactly **who owes whom**."
+        "and see exactly **who owes whom** — fair, fast, and simple."
     )
 
     members = storage.member_names()
@@ -24,6 +24,7 @@ def render() -> None:
     st.divider()
 
     st.subheader("🚀 Quick start")
+    st.caption("Follow these steps to settle up with your group.")
     q1, q2, q3 = st.columns(3)
     with q1:
         st.markdown("**1. Group members**  \nAdd or remove people in your group.")
