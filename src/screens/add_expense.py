@@ -8,7 +8,7 @@ from models import Expense
 
 def render() -> None:
     st.title("➕ Add Expense")
-    st.markdown("Record a shared expense and choose who should split the cost.")
+    st.markdown("Record a shared expense and choose who .")
 
     members = storage.member_names()
     if len(members) < 2:
