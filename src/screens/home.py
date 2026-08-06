@@ -6,7 +6,7 @@ import storage
 def render() -> None:
     st.title("🏠 Expense Splitter")
     st.markdown(
-        "Split bills among friends, track shared expenses, "
+        "Split bills, ack shared expenses, "
         "and see exactly **who owes whom** — fair, fast, and simple."
     )
 

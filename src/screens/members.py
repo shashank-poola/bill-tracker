@@ -6,7 +6,7 @@ import storage
 def render() -> None:
     st.title("👥 Group Members")
     members = storage.member_names()
-    st.markdown(f"Manage the **{len(members)}** people in your expense-sharing group.")
+    st.markdown(f"Manage the **{len(members)}** people in group.")
 
     with st.form("add_member_form", clear_on_submit=True):
         new_name = st.text_input("Member name", placeholder="Enter a name")
@@ -19,7 +19,7 @@ def render() -> None:
             st.success(f"Added **{new_name.strip()}** to the group.")
             st.rerun()
         else:
-            st.error("Enter a unique, non-empty name.")
+            st.error("Enter a  name.")
 
     st.divider()
     st.subheader("Current members")
